@@ -1,0 +1,154 @@
+{%- style -%}
+  .marche-shop-list {
+    background: var(--marche-cream);
+    padding: 40px 0;
+  }
+
+  .marche-shop-list__head {
+    margin-bottom: 32px;
+  }
+
+  .marche-shop-list__viewport {
+    position: relative;
+  }
+
+  .marche-shop-list__track {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: flex-start;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+  }
+
+  .marche-shop-list__track > * {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .marche-shop-list__arrow {
+    display: none;
+  }
+
+  @media screen and (min-width: 640px) {
+    .marche-shop-list__track {
+      gap: 40px;
+    }
+
+    .marche-shop-list__track > * {
+      flex-basis: calc((100% - 40px) / 2);
+      max-width: calc((100% - 40px) / 2);
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .marche-shop-list {
+      padding: 80px 0;
+    }
+
+    .marche-shop-list__viewport {
+      padding: 0 60px;
+    }
+
+    .marche-shop-list__track {
+      gap: 60px;
+    }
+
+    .marche-shop-list__track > * {
+      flex-basis: calc((100% - 120px) / 3);
+      max-width: calc((100% - 120px) / 3);
+    }
+
+    .marche-shop-list__arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      border: none;
+      background: var(--marche-brick);
+      color: var(--marche-cream);
+      cursor: pointer;
+    }
+
+    .marche-shop-list__arrow:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .marche-shop-list__arrow--prev {
+      left: 0;
+    }
+
+    .marche-shop-list__arrow--next {
+      right: 0;
+    }
+
+    .marche-shop-list__arrow svg {
+      width: 10px;
+      height: 20px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="marche marche-shop-list" id="shop">
+  <div class="marche-container">
+    <div class="marche-shop-list__head">
+      {%- render 'marche-headline', text: section.settings.heading | default: 'ショップ一覧', link_url: section.settings.view_all_url -%}
+    </div>
+
+    <div class="marche-shop-list__viewport" data-marche-carousel>
+      <button type="button" class="marche-shop-list__arrow marche-shop-list__arrow--prev" data-marche-carousel-prev aria-label="前へ" style="transform:translateY(-50%) scaleX(-1);">
+        {%- render 'icon-marche-chevron', size: 20 -%}
+      </button>
+
+      <div class="marche-shop-list__track" data-marche-carousel-track>
+        {%- for block in section.blocks -%}
+          {%- render 'marche-card-shop', collection: collections[block.settings.collection], category: block.settings.category, title: block.settings.title -%}
+        {%- endfor -%}
+      </div>
+
+      <button type="button" class="marche-shop-list__arrow marche-shop-list__arrow--next" data-marche-carousel-next aria-label="次へ">
+        {%- render 'icon-marche-chevron', size: 20 -%}
+      </button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marche shop list",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "ショップ一覧" },
+    { "type": "url", "id": "view_all_url", "label": "\"View all\" link" }
+  ],
+  "blocks": [
+    {
+      "type": "shop",
+      "name": "Shop",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Shop collection" },
+        { "type": "text", "id": "title", "label": "Shop name override" },
+        { "type": "text", "id": "category", "label": "Category label", "default": "アクセサリー" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marche shop list",
+      "blocks": [
+        { "type": "shop" },
+        { "type": "shop" },
+        { "type": "shop" },
+        { "type": "shop" },
+        { "type": "shop" },
+        { "type": "shop" }
+      ]
+    }
+  ]
+}
+{% endschema %}

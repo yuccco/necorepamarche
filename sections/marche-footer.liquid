@@ -1,0 +1,168 @@
+{%- style -%}
+  .marche-footer {
+    background-color: var(--marche-brick-dark);
+    background-image: url({{ 'footer-pattern.png' | asset_url }});
+    background-size: 84px 48px;
+    background-repeat: repeat;
+    padding: 60px 0;
+  }
+
+  .marche-footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .marche-footer__top {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .marche-footer__brand {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .marche-footer__brand-tagline {
+    font-family: var(--marche-font-heading);
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--marche-cream);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .marche-footer__brand-tagline strong {
+    font-family: var(--marche-font-script);
+    font-weight: 400;
+  }
+
+  .marche-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .marche-footer__link-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .marche-footer__link-col a {
+    font-family: var(--marche-font-heading);
+    font-weight: 500;
+    font-size: 14px;
+    color: #fff;
+    transition: color 0.18s ease;
+  }
+
+  .marche-footer__link-col a:hover {
+    color: var(--marche-gold);
+  }
+
+  .marche-footer__bottom {
+    border-top: 1px solid rgba(241, 227, 205, 0.21);
+    padding: 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .marche-footer__copyright {
+    opacity: 0.8;
+    font-family: var(--marche-font-heading);
+    font-weight: 500;
+    font-size: 13px;
+    color: #fff;
+  }
+
+  .marche-footer__presented {
+    opacity: 0.8;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--marche-font-latin);
+    font-weight: 500;
+    font-size: 12px;
+    color: #fff;
+  }
+
+  .marche-footer__presented strong {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .marche-footer__top {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .marche-footer__bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+{%- endstyle -%}
+
+<footer class="marche marche-footer">
+  <div class="marche-container marche-footer__inner">
+    <div class="marche-footer__top">
+      <div class="marche-footer__brand">
+        {%- render 'icon-marche-logo', color: 'var(--marche-cream)', width: 130 -%}
+        <span class="marche-footer__brand-tagline"><strong>with</strong> ネコ市ネコ座</span>
+      </div>
+
+      <div class="marche-footer__links">
+        <div class="marche-footer__link-col">
+          <a href="{{ section.settings.link_1_url | default: '#' }}">{{ section.settings.link_1_text | default: 'このサイトについて' }}</a>
+          <a href="{{ section.settings.link_2_url | default: '#' }}">{{ section.settings.link_2_text | default: '保護猫について' }}</a>
+          <a href="{{ section.settings.link_3_url | default: '#' }}">{{ section.settings.link_3_text | default: 'よくある質問' }}</a>
+          <a href="{{ section.settings.link_4_url | default: '#' }}">{{ section.settings.link_4_text | default: '出店申し込み' }}</a>
+        </div>
+        <div class="marche-footer__link-col">
+          <a href="{{ section.settings.link_5_url | default: '#' }}">{{ section.settings.link_5_text | default: '特定商取引法' }}</a>
+          <a href="{{ section.settings.link_6_url | default: '#' }}">{{ section.settings.link_6_text | default: 'プライバシーポリシー' }}</a>
+          <a href="{{ section.settings.link_7_url | default: '#' }}">{{ section.settings.link_7_text | default: 'お問い合わせ' }}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="marche-footer__bottom">
+      <span class="marche-footer__copyright">© {{ 'now' | date: '%Y' }} ネコリパマルシェ ネコ市ネコ座</span>
+      <span class="marche-footer__presented">Presented by <strong>NECO REPUBLIC</strong></span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Marche footer",
+  "settings": [
+    { "type": "header", "content": "Column 1" },
+    { "type": "text", "id": "link_1_text", "label": "Link text", "default": "このサイトについて" },
+    { "type": "url", "id": "link_1_url", "label": "Link URL" },
+    { "type": "text", "id": "link_2_text", "label": "Link text", "default": "保護猫について" },
+    { "type": "url", "id": "link_2_url", "label": "Link URL" },
+    { "type": "text", "id": "link_3_text", "label": "Link text", "default": "よくある質問" },
+    { "type": "url", "id": "link_3_url", "label": "Link URL" },
+    { "type": "text", "id": "link_4_text", "label": "Link text", "default": "出店申し込み" },
+    { "type": "url", "id": "link_4_url", "label": "Link URL" },
+    { "type": "header", "content": "Column 2" },
+    { "type": "text", "id": "link_5_text", "label": "Link text", "default": "特定商取引法" },
+    { "type": "url", "id": "link_5_url", "label": "Link URL" },
+    { "type": "text", "id": "link_6_text", "label": "Link text", "default": "プライバシーポリシー" },
+    { "type": "url", "id": "link_6_url", "label": "Link URL" },
+    { "type": "text", "id": "link_7_text", "label": "Link text", "default": "お問い合わせ" },
+    { "type": "url", "id": "link_7_url", "label": "Link URL" }
+  ]
+}
+{% endschema %}

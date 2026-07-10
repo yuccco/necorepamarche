@@ -1,0 +1,118 @@
+{%- style -%}
+  .marche-about {
+    background: var(--marche-brick);
+    border-radius: 60px 60px 0 0;
+    padding: 48px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .marche-about__photo {
+    position: relative;
+    width: min(280px, 70vw);
+    aspect-ratio: 439 / 458;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    flex-shrink: 0;
+  }
+
+  .marche-about__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .marche-about__heading {
+    font-family: var(--marche-font-heading);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.4;
+    color: #fff;
+    white-space: pre-line;
+  }
+
+  .marche-about__body {
+    font-family: var(--marche-font-heading);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 2;
+    color: var(--marche-cream);
+    white-space: pre-line;
+  }
+
+  @media screen and (min-width: 640px) {
+    .marche-about {
+      padding: 80px 40px;
+    }
+
+    .marche-about__heading {
+      font-size: 32px;
+    }
+
+    .marche-about__body {
+      font-size: 18px;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .marche-about {
+      border-radius: 200px 200px 0 0;
+      padding: 120px 0;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      text-align: left;
+    }
+
+    .marche-about__photo {
+      width: 439px;
+    }
+
+    .marche-about__text {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .marche-about__heading {
+      font-size: 40px;
+    }
+
+    .marche-about__body {
+      font-size: 20px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="marche">
+  <div class="marche-about">
+    <div class="marche-about__photo" style="background-image:url({{ 'save-the-cat.png' | asset_url }});"></div>
+    <div class="marche-about__text">
+      <h2 class="marche-about__heading">{{ section.settings.heading | default: 'あなたのお買い物が、
+保護猫の毎日をつくる。' }}</h2>
+      <p class="marche-about__body">{{ section.settings.body | default: 'あなたがお買い物をすることで
+保護猫のごはんに、
+医療に、
+暖かい寝床につながります。' }}</p>
+      {%- render 'marche-btn', text: section.settings.button_text | default: '会員登録をする', variant: 'gold-bordered', url: section.settings.button_url | default: routes.account_register_url -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marche about",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "body", "label": "Body text" },
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "会員登録をする" },
+    { "type": "url", "id": "button_url", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Marche about" }]
+}
+{% endschema %}

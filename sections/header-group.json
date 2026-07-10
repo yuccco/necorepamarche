@@ -1,0 +1,11 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "marche-header": {
+      "type": "marche-header",
+      "settings": {}
+    }
+  },
+  "order": ["marche-header"]
+}

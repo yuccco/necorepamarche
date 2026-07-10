@@ -1,0 +1,210 @@
+{%- style -%}
+  .marche-hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--marche-brick);
+  }
+
+  .marche-hero__gold-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: var(--marche-gold);
+    z-index: 2;
+  }
+
+  .marche-hero__visual {
+    display: none;
+  }
+
+  .marche-hero__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--marche-container);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 76px var(--marche-gutter-mobile) 48px;
+  }
+
+  .marche-hero__lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .marche-hero__logo-img {
+    max-width: 100%;
+  }
+
+  .marche-hero__logo-img--desktop {
+    display: none;
+  }
+
+  .marche-hero__tagline-img {
+    width: min(320px, 70vw);
+    height: auto;
+    display: block;
+  }
+
+  .marche-hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  @media screen and (min-width: 640px) {
+    .marche-hero__actions {
+      flex-direction: row;
+      width: auto;
+      max-width: none;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .marche-hero {
+      height: 805px;
+    }
+
+    .marche-hero__visual {
+      display: block;
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 1440px;
+      height: 805px;
+      overflow: hidden;
+    }
+
+    .marche-hero__photo-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .marche-hero__photo {
+      position: absolute;
+      left: -30%;
+      top: -30%;
+      width: 160%;
+      height: 160%;
+      transform: scale(1);
+      transform-origin: center center;
+      transition: transform 0.05s linear;
+    }
+
+    .marche-hero__arch {
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 1539px;
+      height: 795px;
+      color: var(--marche-brick);
+      pointer-events: none;
+    }
+
+    .marche-hero__crest {
+      position: absolute;
+      left: 919px;
+      top: 529px;
+      width: 294px;
+      height: 214px;
+    }
+
+    .marche-hero__content {
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 var(--marche-gutter-tablet);
+      pointer-events: none;
+    }
+
+    .marche-hero__lockup {
+      align-items: flex-start;
+      text-align: left;
+      pointer-events: auto;
+      gap: 48px;
+    }
+
+    .marche-hero__logo-img--mobile {
+      display: none;
+    }
+
+    .marche-hero__logo-img--desktop {
+      display: block;
+    }
+
+    .marche-hero__tagline-img {
+      width: 380px;
+    }
+
+    .marche-hero__actions {
+      flex-direction: row;
+      gap: 24px;
+    }
+  }
+
+  @media screen and (min-width: 1240px) {
+    .marche-hero__content {
+      padding: 0;
+    }
+  }
+{%- endstyle -%}
+
+<section class="marche marche-hero" id="hero">
+  <div class="marche-hero__gold-bar"></div>
+
+  <div class="marche-hero__visual" aria-hidden="true">
+    <div class="marche-hero__photo-clip">
+      <div class="marche-hero__photo fig-asset-fb98559f12f17bab" data-marche-hero-photo></div>
+      <svg class="marche-hero__arch" viewBox="0 0 1539 795" fill="none">
+        <path
+          d="M 1440 345.547 C 1333.817 186.076 1152.427 81 946.5 81 C 619.271 81 354 346.325 354 673.62 L 354 795 L 0 795 L 0 0 L 1440 0 L 1440 345.547 Z M 1440 345.547 C 1502.547 439.483 1539 552.294 1539 673.62 L 1539 795 L 1440 795 L 1440 345.547 Z"
+          fill="currentColor"
+        />
+      </svg>
+    </div>
+    <div class="marche-hero__crest fig-asset-07092b4211a18759"></div>
+  </div>
+
+  <div class="marche-hero__content">
+    <div class="marche-hero__lockup">
+      {%- render 'icon-marche-logo', color: 'var(--marche-cream)', width: 280, class: 'marche-hero__logo-img marche-hero__logo-img--mobile' -%}
+      {%- render 'icon-marche-logo', color: 'var(--marche-cream)', width: 420, class: 'marche-hero__logo-img marche-hero__logo-img--desktop' -%}
+      <img
+        class="marche-hero__tagline-img"
+        src="{{ 'marche-tagline-hero.png' | asset_url }}"
+        alt="with ネコ市ネコ座"
+        width="1650"
+        height="357"
+        loading="eager"
+      >
+      <div class="marche-hero__actions">
+        {%- render 'marche-btn', text: section.settings.primary_button_text | default: 'お店を見てまわる', variant: 'gold-fill', scroll_to: 'shop' -%}
+        {%- render 'marche-btn', text: section.settings.secondary_button_text | default: '会員登録', variant: 'fill', url: section.settings.secondary_button_url | default: routes.account_register_url -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marche hero",
+  "settings": [
+    { "type": "text", "id": "primary_button_text", "label": "Primary button text", "default": "お店を見てまわる" },
+    { "type": "text", "id": "secondary_button_text", "label": "Secondary button text", "default": "会員登録" },
+    { "type": "url", "id": "secondary_button_url", "label": "Secondary button link" }
+  ],
+  "presets": [{ "name": "Marche hero" }]
+}
+{% endschema %}

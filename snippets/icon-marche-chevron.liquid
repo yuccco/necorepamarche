@@ -1,0 +1,12 @@
+{%- comment -%}
+  Small right-pointing chevron used in buttons, headlines and category pills.
+  Params: color (default currentColor), size (px height, default 25)
+{%- endcomment -%}
+{%- liquid
+  assign icon_color = color | default: 'currentColor'
+  assign icon_size = size | default: 25
+  assign icon_width = icon_size | times: 1.0 | times: 12 | divided_by: 25
+-%}
+<svg width="{{ icon_width }}" height="{{ icon_size }}" viewBox="0 0 12 25" fill="none" style="display:block;flex-shrink:0;color:{{ icon_color }};">
+  <path transform="translate(0 19.250) scale(18 -18)" d="M 0.543 0.418 C 0.568 0.395 0.568 0.354 0.543 0.33 L 0.23 0.018 C 0.207 -0.008 0.166 -0.008 0.143 0.018 C 0.117 0.041 0.117 0.082 0.143 0.105 L 0.41 0.375 L 0.143 0.643 C 0.117 0.666 0.117 0.707 0.143 0.73 C 0.166 0.756 0.207 0.756 0.23 0.73 L 0.543 0.418 L 0.543 0.418 Z" fill="currentColor"/>
+</svg>

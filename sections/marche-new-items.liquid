@@ -1,0 +1,148 @@
+{%- style -%}
+  .marche-new-items {
+    background: var(--marche-cream);
+    padding: 40px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .marche-new-items__watermark-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .marche-new-items__watermark {
+    font-family: var(--marche-font-latin);
+    font-weight: 500;
+    font-size: 72px;
+    line-height: 1.4;
+    color: var(--marche-cream-brighter);
+    white-space: nowrap;
+    display: none;
+  }
+
+  .marche-new-items__watermark-photo {
+    display: none;
+  }
+
+  .marche-new-items__head {
+    margin-bottom: 28px;
+  }
+
+  .marche-new-items__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .marche-new-items__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media screen and (min-width: 640px) {
+    .marche-new-items__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .marche-new-items {
+      padding: 60px 0 60px 119px;
+    }
+
+    .marche-new-items__watermark {
+      display: block;
+      font-size: 180px;
+    }
+
+    .marche-new-items__watermark-photo {
+      display: block;
+      position: absolute;
+      right: 8%;
+      bottom: -20px;
+      width: 380px;
+      height: 200px;
+      border-radius: 100px;
+      overflow: hidden;
+      opacity: 0.9;
+    }
+
+    .marche-new-items__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 60px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="marche marche-new-items">
+  <div class="marche-container">
+    <div class="marche-new-items__watermark-row">
+      <span class="marche-new-items__watermark">NEW ITEM</span>
+      <div class="marche-new-items__watermark-photo fig-asset-a2de7ded9c86ff39" aria-hidden="true"></div>
+    </div>
+
+    <div class="marche-new-items__head">
+      {%- render 'marche-headline', text: section.settings.heading | default: '新着アイテム', link_url: section.settings.view_all_url -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="marche-new-items__filters" data-marche-filter-group="marche-new-items-grid-{{ section.id }}">
+        <button type="button" class="marche-btn marche-btn--bordered marche-btn--sm is-active" data-marche-filter="all">全て</button>
+        {%- for block in section.blocks -%}
+          <button type="button" class="marche-btn marche-btn--bordered marche-btn--sm" data-marche-filter="{{ block.settings.label | handle }}" {{ block.shopify_attributes }}>
+            {{ block.settings.label }}
+            {%- render 'icon-marche-chevron', size: 20 -%}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="marche-new-items__grid" id="marche-new-items-grid-{{ section.id }}">
+      {%- assign new_items_collection = collections[section.settings.collection] -%}
+      {%- if new_items_collection -%}
+        {%- for product in new_items_collection.products limit: 9 -%}
+          {%- render 'marche-card-item', product: product -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marche new items",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "新着アイテム" },
+    { "type": "url", "id": "view_all_url", "label": "\"View all\" link" },
+    { "type": "collection", "id": "collection", "label": "Products collection" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category filter",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "雑貨" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marche new items",
+      "blocks": [
+        { "type": "category", "settings": { "label": "雑貨" } },
+        { "type": "category", "settings": { "label": "ペット用品" } },
+        { "type": "category", "settings": { "label": "食品" } },
+        { "type": "category", "settings": { "label": "ファッション" } },
+        { "type": "category", "settings": { "label": "ガジェット" } },
+        { "type": "category", "settings": { "label": "その他" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

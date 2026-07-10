@@ -1,0 +1,35 @@
+{%- comment -%}
+  Shop card used in the "ショップ一覧" (Shop List) carousel.
+  Each shop is modeled as a Shopify collection.
+  Params:
+    collection - Shopify collection object
+    category   - manual category label (collections have no built-in category field)
+    title      - override for the shop name label
+{%- endcomment -%}
+{%- liquid
+  assign shop_title = title | default: collection.title | default: 'pukapukamanbow'
+  assign shop_image = collection.image
+  assign shop_url = collection.url | default: '#'
+-%}
+<a href="{{ shop_url }}" class="marche-card-shop">
+  <div class="marche-card-shop__media">
+    {%- if shop_image -%}
+      <img
+        src="{{ shop_image | image_url: width: 720 }}"
+        alt="{{ shop_image.alt | default: shop_title | escape }}"
+        loading="lazy"
+        width="360"
+        height="240"
+      >
+    {%- else -%}
+      <div class="marche-card-shop__media-bg" style="background:url({{ 'shop-placeholder.png' | asset_url }}) center / cover no-repeat;"></div>
+    {%- endif -%}
+  </div>
+  <div class="marche-card-shop__info">
+    <div class="marche-card-shop__category-wrap">
+      {%- render 'icon-marche-ears', color: '#fff' -%}
+      <span class="marche-card-shop__category">{{ category | default: 'アクセサリー' }}</span>
+    </div>
+    <span class="marche-card-shop__name">{{ shop_title }}</span>
+  </div>
+</a>

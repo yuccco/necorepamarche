@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "hero": {
+      "type": "marche-hero",
+      "settings": {
+        "primary_button_text": "お店を見てまわる",
+        "secondary_button_text": "会員登録"
+      }
+    },
+    "festival-intro": {
+      "type": "marche-festival-intro",
+      "settings": {}
+    },
+    "shop-list": {
+      "type": "marche-shop-list",
+      "blocks": {
+        "shop-1": { "type": "shop", "settings": { "category": "アクセサリー" } },
+        "shop-2": { "type": "shop", "settings": { "category": "雑貨" } },
+        "shop-3": { "type": "shop", "settings": { "category": "アクセサリー" } },
+        "shop-4": { "type": "shop", "settings": { "category": "雑貨" } },
+        "shop-5": { "type": "shop", "settings": { "category": "アクセサリー" } },
+        "shop-6": { "type": "shop", "settings": { "category": "雑貨" } }
+      },
+      "block_order": ["shop-1", "shop-2", "shop-3", "shop-4", "shop-5", "shop-6"],
+      "settings": {
+        "heading": "ショップ一覧"
+      }
+    },
+    "new-items": {
+      "type": "marche-new-items",
+      "blocks": {
+        "cat-1": { "type": "category", "settings": { "label": "雑貨" } },
+        "cat-2": { "type": "category", "settings": { "label": "ペット用品" } },
+        "cat-3": { "type": "category", "settings": { "label": "食品" } },
+        "cat-4": { "type": "category", "settings": { "label": "ファッション" } },
+        "cat-5": { "type": "category", "settings": { "label": "ガジェット" } },
+        "cat-6": { "type": "category", "settings": { "label": "その他" } }
+      },
+      "block_order": ["cat-1", "cat-2", "cat-3", "cat-4", "cat-5", "cat-6"],
+      "settings": {
+        "heading": "新着アイテム"
+      }
+    },
+    "malls": {
+      "type": "marche-malls",
+      "settings": {}
+    },
+    "about": {
+      "type": "marche-about",
+      "settings": {}
+    }
+  },
+  "order": ["hero", "festival-intro", "shop-list", "new-items", "malls", "about"]
+}

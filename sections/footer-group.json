@@ -1,0 +1,11 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "marche-footer": {
+      "type": "marche-footer",
+      "settings": {}
+    }
+  },
+  "order": ["marche-footer"]
+}

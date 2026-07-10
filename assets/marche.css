@@ -1,0 +1,524 @@
+/* =========================================================================
+   ネコリパマルシェ トップページ — theme stylesheet
+   Sections: base, button, headline, cards, header/nav, hero, festival intro,
+   shop list, new items, malls, about/donation, footer, responsive.
+   ========================================================================= */
+
+/* ---------- base ---------- */
+.marche {
+  background: var(--marche-cream);
+  color: var(--marche-gray);
+  font-family: var(--marche-font-heading);
+}
+
+.marche a {
+  color: var(--marche-brick);
+  text-decoration: none;
+}
+
+.marche a:hover {
+  color: var(--marche-gold);
+}
+
+.marche *,
+.marche *::before,
+.marche *::after {
+  box-sizing: border-box;
+}
+
+.marche-container {
+  width: 100%;
+  max-width: var(--marche-container);
+  margin: 0 auto;
+  padding: 0 var(--marche-gutter-mobile);
+}
+
+@media screen and (min-width: 640px) {
+  .marche-container {
+    padding: 0 var(--marche-gutter-tablet);
+  }
+}
+
+@media screen and (min-width: 1240px) {
+  .marche-container {
+    padding: 0;
+  }
+}
+
+/* ---------- button ---------- */
+.marche-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: fit-content;
+  border: none;
+  border-radius: 80px;
+  padding: 18px 52px;
+  font-family: var(--marche-font-jp-bold);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.6;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+
+.marche-btn svg {
+  transition: color 0.18s ease;
+}
+
+.marche-btn--sm {
+  padding: 12px 24px;
+  gap: 8px;
+  font-size: 18px;
+}
+
+.marche-btn--fill {
+  background: var(--marche-brick);
+  color: var(--marche-cream);
+  box-shadow: none;
+}
+
+.marche-btn--fill:hover {
+  background: var(--marche-gold);
+  color: var(--marche-brick);
+}
+
+.marche-btn--bordered {
+  background: transparent;
+  color: var(--marche-brick);
+  box-shadow: inset 0 0 0 1px var(--marche-brick);
+}
+
+.marche-btn--bordered:hover,
+.marche-btn--bordered.is-active {
+  background: var(--marche-brick);
+  color: var(--marche-cream);
+}
+
+/* hero CTA rule: base gold inverts to brick, base brick inverts to gold */
+.marche-btn--gold-fill {
+  background: var(--marche-gold);
+  color: var(--marche-brick);
+  box-shadow: none;
+}
+
+.marche-btn--gold-fill:hover {
+  background: var(--marche-brick);
+  color: var(--marche-cream);
+}
+
+.marche-btn--gold-bordered {
+  background: transparent;
+  color: var(--marche-gold);
+  box-shadow: inset 0 0 0 2px var(--marche-gold);
+}
+
+.marche-btn--gold-bordered:hover {
+  background: var(--marche-gold);
+  color: var(--marche-brick);
+}
+
+.marche-btn--block {
+  width: 100%;
+}
+
+/* ---------- headline ---------- */
+.marche-headline {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 16px;
+  color: var(--marche-gold);
+  width: 100%;
+}
+
+.marche-headline--center {
+  justify-content: center;
+}
+
+.marche-headline__title {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.marche-headline__text {
+  font-family: var(--marche-font-heading);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--marche-brick);
+}
+
+.marche-headline__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--marche-font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--marche-brick);
+  flex-shrink: 0;
+}
+
+@media screen and (min-width: 640px) {
+  .marche-headline__text {
+    font-size: 34px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .marche-headline__text {
+    font-size: 40px;
+  }
+}
+
+/* ---------- product card (card_item) ---------- */
+.marche-card-item {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.marche-card-item__body {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  align-self: stretch;
+  transition: background-color 0.25s ease;
+}
+
+.marche-card-item:hover .marche-card-item__body {
+  background-color: var(--marche-brick);
+}
+
+.marche-card-item__media {
+  position: relative;
+  height: 200px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgb(238, 214, 177);
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.marche-card-item:hover .marche-card-item__media {
+  box-shadow: inset 0 0 0 1px var(--marche-brick);
+}
+
+.marche-card-item__media img,
+.marche-card-item__media .marche-card-item__media-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.45s ease;
+}
+
+.marche-card-item:hover .marche-card-item__media img,
+.marche-card-item:hover .marche-card-item__media-bg {
+  transform: scale(1.2);
+}
+
+.marche-card-item__info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 20px 20px;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.marche-card-item__category-wrap {
+  position: relative;
+  width: 116px;
+  height: 35.25px;
+  flex-shrink: 0;
+}
+
+.marche-card-item__category-wrap .icon-marche-ears {
+  position: absolute;
+  left: 11px;
+  top: 0;
+}
+
+.marche-card-item__category {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 27.25px;
+  border-radius: 30px;
+  padding: 4px 16px;
+  background-color: var(--marche-cream-dark);
+  transition: background-color 0.2s ease;
+  font-family: var(--marche-font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--marche-brick);
+  white-space: nowrap;
+}
+
+.marche-card-item:hover .marche-card-item__category {
+  background-color: #fff;
+}
+
+.marche-card-item:hover .icon-marche-ears {
+  color: #fff;
+}
+
+.marche-card-item__name {
+  font-family: var(--marche-font-heading);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--marche-brick);
+  transition: color 0.2s ease;
+}
+
+.marche-card-item__price-row {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.marche-card-item__price {
+  font-family: var(--marche-font-heading);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--marche-brick);
+  transition: color 0.2s ease;
+}
+
+.marche-card-item__price-unit {
+  font-family: var(--marche-font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--marche-brick);
+  transition: color 0.2s ease;
+}
+
+.marche-card-item__shop {
+  font-family: var(--marche-font-heading);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--marche-brick);
+  transition: color 0.2s ease;
+}
+
+.marche-card-item:hover .marche-card-item__name,
+.marche-card-item:hover .marche-card-item__price,
+.marche-card-item:hover .marche-card-item__price-unit,
+.marche-card-item:hover .marche-card-item__shop {
+  color: var(--marche-cream);
+}
+
+/* paw graphic that slides down from the top, clipped by an overflow-hidden window */
+.marche-card-item__paw-window {
+  position: absolute;
+  left: 218px;
+  top: 0;
+  width: 115.426px;
+  height: 100px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.marche-card-item__paw {
+  position: absolute;
+  left: 0;
+  top: -108.584px;
+  width: 115.426px;
+  height: 108.584px;
+  transition: top 0.35s ease;
+}
+
+.marche-card-item:hover .marche-card-item__paw {
+  top: -8.584px;
+}
+
+/* ---------- shop card (card_shop) ---------- */
+.marche-card-shop {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.marche-card-shop__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 360 / 240;
+  flex-shrink: 0;
+  overflow: hidden;
+  clip-path: path("M 175.324 1.125 C 178.397 0.385 181.603 0.385 184.676 1.125 L 344.676 39.601 C 353.664 41.762 360 49.802 360 59.046 L 360 220 C 360 231.046 351.046 240 340 240 L 20 240 C 8.954 240 0 231.046 0 220 L 0 59.046 C 0 49.802 6.336 41.762 15.324 39.601 L 175.324 1.125 Z");
+  background-color: rgb(238, 214, 177);
+  box-shadow: inset 0 0 0 1px rgb(238, 214, 177);
+  transition: box-shadow 0.3s ease;
+}
+
+.marche-card-shop:hover .marche-card-shop__media {
+  box-shadow: inset 0 0 0 27px rgb(255, 255, 255);
+}
+
+.marche-card-shop__media img,
+.marche-card-shop__media .marche-card-shop__media-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.45s ease;
+}
+
+.marche-card-shop:hover .marche-card-shop__media img,
+.marche-card-shop:hover .marche-card-shop__media-bg {
+  transform: scale(1.2);
+}
+
+.marche-card-shop__info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 20px 20px;
+  align-items: flex-start;
+}
+
+.marche-card-shop__category-wrap {
+  position: relative;
+  width: 116px;
+  height: 35.25px;
+  flex-shrink: 0;
+}
+
+.marche-card-shop__category-wrap .icon-marche-ears {
+  position: absolute;
+  left: 11px;
+  top: 0;
+}
+
+.marche-card-shop__category {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 27.25px;
+  border-radius: 30px;
+  padding: 4px 16px;
+  background-color: #fff;
+  transition: background-color 0.18s ease;
+  font-family: var(--marche-font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--marche-brick);
+  white-space: nowrap;
+}
+
+.marche-card-shop:hover .marche-card-shop__category {
+  background-color: var(--marche-brick);
+  color: var(--marche-cream);
+}
+
+.marche-card-shop:hover .icon-marche-ears {
+  color: var(--marche-brick);
+}
+
+.marche-card-shop__name {
+  font-family: var(--marche-font-heading);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.6;
+  color: var(--marche-brick);
+}
+
+/* ---------- mall logos ---------- */
+.marche-mall-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 32px 40px;
+}
+
+.marche-mall-logo {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.marche-mall-logo--rakuten {
+  color: #bf0000;
+  font-style: italic;
+}
+
+.marche-mall-logo--yahoo {
+  color: #ff0033;
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+}
+
+.marche-mall-logo--yahoo small {
+  font-size: 0.5em;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.marche-mall-logo--amazon {
+  color: #131921;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  text-transform: lowercase;
+}
+
+.marche-mall-logo--ebay {
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  color: #e53238;
+}
+
+.marche-mall-logo--etsy {
+  color: #f45800;
+  font-family: Georgia, serif;
+}

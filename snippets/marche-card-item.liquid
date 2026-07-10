@@ -1,0 +1,48 @@
+{%- comment -%}
+  Product card used in the "新着アイテム" (New Items) grid.
+  Params:
+    product - Shopify product object (required for real data)
+    category - override label; defaults to product.type
+{%- endcomment -%}
+{%- liquid
+  assign card_category = category | default: product.type
+  assign card_image = product.featured_image
+-%}
+<a
+  href="{{ product.url }}"
+  class="marche-card-item"
+  data-marche-category="{{ card_category | handle }}"
+>
+  <div class="marche-card-item__body">
+    <div class="marche-card-item__media">
+      {%- if card_image -%}
+        <img
+          src="{{ card_image | image_url: width: 720 }}"
+          alt="{{ card_image.alt | default: product.title | escape }}"
+          loading="lazy"
+          width="360"
+          height="200"
+        >
+      {%- else -%}
+        <div class="marche-card-item__media-bg fig-asset-a2de7ded9c86ff39"></div>
+      {%- endif -%}
+    </div>
+    <div class="marche-card-item__info">
+      <div class="marche-card-item__category-wrap">
+        {%- render 'icon-marche-ears', color: 'var(--marche-cream-dark)' -%}
+        <span class="marche-card-item__category">{{ card_category | default: 'アイテム' }}</span>
+      </div>
+      <span class="marche-card-item__name">{{ product.title | default: 'アートフレーム' }}</span>
+      <div class="marche-card-item__price-row">
+        <span class="marche-card-item__price">{{ product.price | money_without_currency | default: '2,500' }}</span>
+        <span class="marche-card-item__price-unit">円</span>
+      </div>
+      <span class="marche-card-item__shop">{{ product.vendor | default: 'pukapukamanbow' }}</span>
+    </div>
+  </div>
+  <div class="marche-card-item__paw-window">
+    <div class="marche-card-item__paw">
+      {%- render 'icon-marche-paw' -%}
+    </div>
+  </div>
+</a>

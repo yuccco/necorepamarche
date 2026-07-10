@@ -1,0 +1,195 @@
+{%- style -%}
+  .marche-festival {
+    background: var(--marche-cream);
+    padding: 40px 0;
+  }
+
+  .marche-festival__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .marche-festival__photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .marche-festival__text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .marche-festival__ribbon {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--marche-brick);
+    color: var(--marche-gold);
+    font-family: var(--marche-font-heading);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.4;
+    padding: 10px 20px;
+    border-radius: 8px;
+  }
+
+  .marche-festival__intro {
+    font-family: var(--marche-font-heading);
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--marche-brick);
+  }
+
+  .marche-festival__logo-img {
+    height: 48px;
+    width: auto;
+  }
+
+  .marche-festival__description {
+    font-family: var(--marche-font-heading);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--marche-gray);
+    white-space: pre-line;
+  }
+
+  .marche-festival__collage {
+    display: none;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .marche-festival {
+      padding: 56px 0;
+    }
+
+    .marche-festival__inner {
+      flex-direction: row;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .marche-festival__photo {
+      display: none;
+    }
+
+    .marche-festival__text {
+      flex: 1 1 480px;
+      max-width: 560px;
+    }
+
+    .marche-festival__ribbon {
+      font-size: 30px;
+      padding: 14px 28px;
+    }
+
+    .marche-festival__intro {
+      font-size: 20px;
+    }
+
+    .marche-festival__description {
+      font-size: 17px;
+    }
+
+    .marche-festival__collage {
+      display: block;
+      position: relative;
+      flex: 1 1 460px;
+      max-width: 558px;
+      aspect-ratio: 558 / 463;
+    }
+
+    .marche-festival__collage-photo {
+      position: absolute;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .marche-festival__collage-photo--a {
+      left: 0;
+      top: 40.9%;
+      width: 78.2%;
+      height: 59%;
+    }
+
+    .marche-festival__collage-photo--b {
+      left: 22.3%;
+      top: 0;
+      width: 77.7%;
+      height: 59.2%;
+    }
+
+    .marche-festival__bunting {
+      position: absolute;
+      right: -20px;
+      top: -30px;
+      width: 180px;
+      height: 110px;
+      pointer-events: none;
+    }
+
+    .marche-festival__bunting span {
+      position: absolute;
+      top: 0;
+      width: 34px;
+      height: 40px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+    }
+  }
+{%- endstyle -%}
+
+<section class="marche marche-festival">
+  <div class="marche-container marche-festival__inner">
+    <div class="marche-festival__photo fig-asset-28a8ec76145e43ee"></div>
+
+    <div class="marche-festival__text">
+      <span class="marche-festival__ribbon">{{ section.settings.ribbon_text | default: '猫を助けるお祭りへ、ようこそ。' }}</span>
+      <p class="marche-festival__intro">{{ section.settings.intro_text | default: 'ネコ市ネコ座のお店をオンラインでも楽しめるネットショップ。 ここでしか手に入らない商品との出会いをお楽しみください！' }}</p>
+      <img
+        class="marche-festival__logo-img"
+        src="{{ 'marche-tagline-nav.png' | asset_url }}"
+        alt="ネコ市ネコ座"
+        width="585"
+        height="141"
+        loading="lazy"
+      >
+      <p class="marche-festival__description">{{ section.settings.description | default: '「ネコ市ネコ座」はネコリパブリックが主催する、猫グッズを扱うお店が集まるイベントです。
+そこに出展するハンドメイド作家・猫グッズショップの商品を、
+イベントが終わってもここで買えるのがこのマルシェ。
+
+購入金額の一部はネコリパブリックの保護猫活動（医療費・ごはん代）に使われます。
+あなたのお買い物が、そのまま猫の命を支えます。' }}</p>
+    </div>
+
+    <div class="marche-festival__collage">
+      <div class="marche-festival__collage-photo marche-festival__collage-photo--a fig-asset-2b5420ac1d1c9197"></div>
+      <div class="marche-festival__collage-photo marche-festival__collage-photo--b fig-asset-22e8ef0b5f76dac0"></div>
+      <div class="marche-festival__bunting" aria-hidden="true">
+        <span style="left:0; background:var(--marche-gold); transform:rotate(-18deg);"></span>
+        <span style="left:32px; background:rgb(202,229,118); transform:rotate(-8deg);"></span>
+        <span style="left:64px; background:rgb(100,191,236); transform:rotate(2deg);"></span>
+        <span style="left:96px; background:rgb(236,163,100); transform:rotate(10deg);"></span>
+        <span style="left:128px; background:var(--marche-gold); transform:rotate(18deg);"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marche festival intro",
+  "settings": [
+    { "type": "text", "id": "ribbon_text", "label": "Ribbon heading", "default": "猫を助けるお祭りへ、ようこそ。" },
+    { "type": "textarea", "id": "intro_text", "label": "Intro line" },
+    { "type": "textarea", "id": "description", "label": "Description" }
+  ],
+  "presets": [{ "name": "Marche festival intro" }]
+}
+{% endschema %}

@@ -1,0 +1,9 @@
+{%- comment -%}
+  Search icon (extracted from the Nav component). Params: color (default currentColor), size (px, default 18 height)
+{%- endcomment -%}
+{%- liquid
+  assign icon_color = color | default: 'currentColor'
+  assign icon_size = size | default: 18
+  assign icon_width = icon_size | times: 1.0 | times: 45 | divided_by: 27
+-%}
+<svg width="{{ icon_width }}" height="{{ icon_size }}" viewBox="0 0 45 27" fill="none" style="display:block;color:{{ icon_color }};"><path transform="translate(0 26.938) scale(32 -32)" d="M 0 0.828 Q 0.004 0.871 0.047 0.875 L 0.137 0.875 L 0.137 0.875 Q 0.203 0.871 0.234 0.813 L 1.037 0.813 L 1.037 0.813 Q 1.076 0.811 1.1 0.781 Q 1.121 0.752 1.113 0.715 L 1.033 0.416 L 1.033 0.416 Q 1.02 0.369 0.982 0.342 Q 0.945 0.313 0.896 0.313 L 0.334 0.313 L 0.334 0.313 L 0.344 0.256 L 0.344 0.256 Q 0.354 0.221 0.391 0.219 L 0.953 0.219 L 0.953 0.219 Q 0.996 0.215 1 0.172 Q 0.996 0.129 0.953 0.125 L 0.391 0.125 L 0.391 0.125 Q 0.338 0.125 0.301 0.158 Q 0.262 0.189 0.252 0.238 L 0.15 0.768 L 0.15 0.768 Q 0.148 0.781 0.137 0.781 L 0.047 0.781 L 0.047 0.781 Q 0.004 0.785 0 0.828 L 0 0.828 Z M 0.25 -0.031 Q 0.252 0.021 0.297 0.051 Q 0.344 0.074 0.391 0.051 Q 0.436 0.021 0.438 -0.031 Q 0.436 -0.084 0.391 -0.113 Q 0.344 -0.137 0.297 -0.113 Q 0.252 -0.084 0.25 -0.031 L 0.25 -0.031 Z M 0.906 0.063 Q 0.959 0.061 0.988 0.016 Q 1.012 -0.031 0.988 -0.078 Q 0.959 -0.123 0.906 -0.125 Q 0.854 -0.123 0.824 -0.078 Q 0.801 -0.031 0.824 0.016 Q 0.854 0.061 0.906 0.063 L 0.906 0.063 Z" fill="currentColor"></path></svg>

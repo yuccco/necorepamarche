@@ -1,0 +1,78 @@
+{%- style -%}
+  .marche-malls-wrap {
+    background: var(--marche-cream);
+    padding: 0 0 60px;
+  }
+
+  .marche-malls {
+    position: relative;
+    background: #fff;
+    border-radius: 40px;
+    padding: 48px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    overflow: hidden;
+  }
+
+  .marche-malls__subtext {
+    font-family: var(--marche-font-heading);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--marche-gray);
+    text-align: center;
+  }
+
+  .marche-malls__decor {
+    display: none;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .marche-malls-wrap {
+      padding: 0 0 60px;
+    }
+
+    .marche-malls {
+      padding: 60px 0;
+      gap: 40px;
+    }
+
+    .marche-malls__subtext {
+      font-size: 18px;
+    }
+
+    .marche-malls__decor {
+      display: block;
+      position: absolute;
+      right: 40px;
+      top: -20px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+  }
+{%- endstyle -%}
+
+<section class="marche marche-malls-wrap">
+  <div class="marche-container">
+    <div class="marche-malls">
+      {%- render 'marche-headline', text: section.settings.heading | default: 'さまざまなモールでも展開中', center: true -%}
+      <p class="marche-malls__subtext">{{ section.settings.subtext | default: 'お客様の使いやすいモールでお買い物できます！' }}</p>
+      {%- render 'marche-mall-logos' -%}
+      <div class="marche-malls__decor fig-asset-23eee074c0db9b21" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marche malls",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "さまざまなモールでも展開中" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "お客様の使いやすいモールでお買い物できます！" }
+  ],
+  "presets": [{ "name": "Marche malls" }]
+}
+{% endschema %}

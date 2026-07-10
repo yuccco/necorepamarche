@@ -1,0 +1,26 @@
+{%- comment -%}
+  Section headline: gold half-circle flag mark + title, optional "view all" link.
+  Params:
+    text      - heading text (required)
+    link_text - link label, default "一覧を見る"
+    link_url  - link href; link is omitted if blank
+    center    - true to center the whole headline (used when there is no link)
+{%- endcomment -%}
+{%- liquid
+  assign headline_classes = 'marche-headline'
+  if center
+    assign headline_classes = headline_classes | append: ' marche-headline--center'
+  endif
+-%}
+<div class="{{ headline_classes }}">
+  <div class="marche-headline__title">
+    {%- render 'icon-marche-half-circle' -%}
+    <span class="marche-headline__text">{{ text }}</span>
+  </div>
+  {%- if link_url -%}
+  <a href="{{ link_url }}" class="marche-headline__link">
+    <span>{{ link_text | default: '一覧を見る' }}</span>
+    {%- render 'icon-marche-chevron', size: 25 -%}
+  </a>
+  {%- endif -%}
+</div>

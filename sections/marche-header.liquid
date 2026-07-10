@@ -1,0 +1,273 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+  }
+
+  .marche-header {
+    width: 100%;
+    background: var(--marche-cream);
+    border-top: 10px solid var(--marche-brick);
+    box-shadow: 0 4px 16px rgba(35, 31, 32, 0.12);
+  }
+
+  /* ----- desktop bar: hidden until scrolled past the hero, then slides down ----- */
+  @media screen and (min-width: 1024px) {
+    .marche-header--desktop {
+      display: flex;
+      transform: translateY(-100%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.marche-nav-visible .marche-header--desktop {
+      transform: translateY(0);
+    }
+
+    .marche-header--mobile {
+      display: none;
+    }
+  }
+
+  .marche-header__inner {
+    width: 100%;
+    max-width: var(--marche-container);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 20px var(--marche-gutter-mobile) 16px;
+  }
+
+  @media screen and (min-width: 1240px) {
+    .marche-header__inner {
+      padding: 20px 0 16px;
+    }
+  }
+
+  .marche-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .marche-header__tagline-img {
+    height: 32px;
+    width: auto;
+    display: block;
+  }
+
+  .marche-header__menu {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .marche-header__menu a {
+    font-family: var(--marche-font-heading);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--marche-brick);
+    white-space: nowrap;
+  }
+
+  .marche-header__icons {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-shrink: 0;
+  }
+
+  .marche-header__icons a {
+    color: var(--marche-brick);
+    display: flex;
+  }
+
+  /* ----- mobile / tablet bar: always visible, fixed, with hamburger ----- */
+  .marche-header--mobile {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px var(--marche-gutter-mobile);
+  }
+
+  @media screen and (min-width: 640px) {
+    .marche-header--mobile {
+      padding: 16px var(--marche-gutter-tablet);
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .marche-header--mobile {
+      display: none;
+    }
+  }
+
+  .marche-header__wordmark {
+    font-family: var(--marche-font-script);
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--marche-brick);
+    white-space: nowrap;
+  }
+
+  @media screen and (min-width: 640px) {
+    .marche-header__wordmark {
+      font-size: 26px;
+    }
+  }
+
+  .marche-header__burger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  .marche-header__burger span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--marche-brick);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  .marche-header--open .marche-header__burger span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .marche-header--open .marche-header__burger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .marche-header--open .marche-header__burger span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .marche-header__dropdown {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    background: var(--marche-cream);
+    border-bottom: 3px solid var(--marche-brick);
+    flex-direction: column;
+    padding: 8px 20px 20px;
+    gap: 4px;
+    box-sizing: border-box;
+  }
+
+  .marche-header--open .marche-header__dropdown {
+    display: flex;
+  }
+
+  .marche-header__dropdown a {
+    font-family: var(--marche-font-heading);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--marche-brick);
+    padding: 14px 4px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(107, 20, 39, 0.15);
+  }
+
+  .marche-header__dropdown a:last-child {
+    border-bottom: none;
+  }
+
+  .marche-header-spacer {
+    width: 100%;
+    flex-shrink: 0;
+    height: 76px;
+  }
+
+  @media screen and (min-width: 640px) {
+    .marche-header-spacer {
+      height: 84px;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .marche-header-spacer {
+      display: none;
+    }
+  }
+{%- endstyle -%}
+
+<div class="marche">
+  <!-- desktop nav: slides down after the hero -->
+  <div class="marche-header marche-header--desktop">
+    <div class="marche-header__inner">
+      <div class="marche-header__brand">
+        {%- render 'icon-marche-logo', color: 'var(--marche-brick)', width: 174 -%}
+        <img
+          class="marche-header__tagline-img"
+          src="{{ 'marche-tagline-nav.png' | asset_url }}"
+          alt="with ネコ市ネコ座"
+          width="585"
+          height="141"
+          loading="lazy"
+        >
+      </div>
+      <ul class="marche-header__menu">
+        <li><a href="{{ section.settings.menu_link_1_url | default: '#' }}">{{ section.settings.menu_link_1_text | default: 'このサイトについて' }}</a></li>
+        <li><a href="{{ section.settings.menu_link_2_url | default: '#' }}">{{ section.settings.menu_link_2_text | default: 'カテゴリ一覧' }}</a></li>
+        <li><a href="{{ section.settings.menu_link_3_url | default: '#shop' }}">{{ section.settings.menu_link_3_text | default: 'ショップ一覧' }}</a></li>
+      </ul>
+      <div class="marche-header__icons">
+        <a href="{{ routes.search_url }}" aria-label="{{ 'general.search.search' | t }}">{%- render 'icon-marche-search', size: 18 -%}</a>
+        <a href="{{ routes.cart_url }}" aria-label="{{ 'templates.cart.cart' | t }}">{%- render 'icon-marche-cart', size: 18 -%}</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- mobile / tablet nav: always fixed with hamburger -->
+  <div class="marche-header marche-header--mobile" data-marche-mobile-header>
+    <span class="marche-header__wordmark">ネコリパマルシェ</span>
+    <button type="button" class="marche-header__burger" data-marche-burger aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="marche-header__dropdown">
+      <a href="{{ section.settings.menu_link_1_url | default: '#' }}">{{ section.settings.menu_link_1_text | default: 'このサイトについて' }}</a>
+      <a href="{{ section.settings.menu_link_2_url | default: '#' }}">{{ section.settings.menu_link_2_text | default: 'カテゴリ一覧' }}</a>
+      <a href="{{ section.settings.menu_link_3_url | default: '#shop' }}">{{ section.settings.menu_link_3_text | default: 'ショップ一覧' }}</a>
+    </nav>
+  </div>
+  <div class="marche-header-spacer"></div>
+</div>
+
+{% schema %}
+{
+  "name": "Marche header",
+  "settings": [
+    { "type": "header", "content": "Menu links" },
+    { "type": "text", "id": "menu_link_1_text", "label": "Link 1 text", "default": "このサイトについて" },
+    { "type": "url", "id": "menu_link_1_url", "label": "Link 1 URL" },
+    { "type": "text", "id": "menu_link_2_text", "label": "Link 2 text", "default": "カテゴリ一覧" },
+    { "type": "url", "id": "menu_link_2_url", "label": "Link 2 URL" },
+    { "type": "text", "id": "menu_link_3_text", "label": "Link 3 text", "default": "ショップ一覧" },
+    { "type": "url", "id": "menu_link_3_url", "label": "Link 3 URL" }
+  ]
+}
+{% endschema %}

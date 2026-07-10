@@ -1,0 +1,46 @@
+{%- comment -%}
+  Pill button used across the Marche top page.
+  Params:
+    text     - label (required)
+    url      - link href; renders an <a>, otherwise a <button>
+    variant  - 'fill' (default) | 'bordered' | 'gold-fill' | 'gold-bordered'
+    size     - 'md' (default) | 'sm'
+    block    - true to stretch to 100% width
+    class    - extra classes
+    id       - element id
+    scroll_to - element id to smooth-scroll to on click (renders as a button)
+{%- endcomment -%}
+{%- liquid
+  assign btn_variant = variant | default: 'fill'
+  assign btn_size = size | default: 'md'
+  assign btn_classes = 'marche-btn marche-btn--' | append: btn_variant
+  if btn_size == 'sm'
+    assign btn_classes = btn_classes | append: ' marche-btn--sm'
+  endif
+  if block
+    assign btn_classes = btn_classes | append: ' marche-btn--block'
+  endif
+  if class
+    assign btn_classes = btn_classes | append: ' ' | append: class
+  endif
+  assign chevron_size = 25
+  if btn_size == 'sm'
+    assign chevron_size = 25
+  endif
+-%}
+{%- if scroll_to -%}
+<button type="button" id="{{ id }}" class="{{ btn_classes }}" data-marche-scroll-to="{{ scroll_to }}">
+  <span>{{ text }}</span>
+  {%- render 'icon-marche-chevron', size: chevron_size -%}
+</button>
+{%- elsif url -%}
+<a href="{{ url }}" id="{{ id }}" class="{{ btn_classes }}">
+  <span>{{ text }}</span>
+  {%- render 'icon-marche-chevron', size: chevron_size -%}
+</a>
+{%- else -%}
+<button type="button" id="{{ id }}" class="{{ btn_classes }}">
+  <span>{{ text }}</span>
+  {%- render 'icon-marche-chevron', size: chevron_size -%}
+</button>
+{%- endif -%}

@@ -1,0 +1,15 @@
+/* Decorative photo crops carried over from the Figma export.
+ * All theme assets live in one flat CDN directory, so plain relative
+ * url()s (no ./assets/ prefix) resolve correctly. */
+.fig-asset-07092b4211a18759 { background: url(07092b4211a18759.png) center / cover no-repeat; }
+.fig-asset-22e8ef0b5f76dac0 { background: url(22e8ef0b5f76dac0.jpg) center / cover no-repeat; }
+.fig-asset-23eee074c0db9b21 { background: url(23eee074c0db9b21.png) center / cover no-repeat; }
+.fig-asset-28a8ec76145e43ee { background: linear-gradient(90deg, rgb(245,239,230) -0.00%, rgba(245,239,230,0) 50.00%), url(28a8ec76145e43ee.png) center / cover no-repeat; }
+.fig-asset-2b5420ac1d1c9197 { background: url(2b5420ac1d1c9197.jpg) 79.335% 100% / 137.574% 146.429% no-repeat; }
+.fig-asset-4f757c9af521cd9c { background: url(4f757c9af521cd9c.png) 50% 50.407% / 100% 192.481% no-repeat; }
+.fig-asset-667df2f09caf9f7e { background: url(667df2f09caf9f7e.png) 50% 68.944% / 100% 190.865% no-repeat; }
+.fig-asset-677ba551bd0ba023 { background: url(677ba551bd0ba023.png) center / cover no-repeat; }
+.fig-asset-a2de7ded9c86ff39 { background: url(a2de7ded9c86ff39.jpg) 50% 84.698% / 100% 180.905% no-repeat; }
+.fig-asset-a2de7ded9c86ff39-hover { background: url(a2de7ded9c86ff39.jpg) 51.440% 82.336% / 109.444% 197.990% no-repeat; }
+.fig-asset-e2c4c8add08572dc { background: url(e2c4c8add08572dc.png) center / cover no-repeat; }
+.fig-asset-fb98559f12f17bab { background: url(fb98559f12f17bab.png) center 20% / cover no-repeat; }

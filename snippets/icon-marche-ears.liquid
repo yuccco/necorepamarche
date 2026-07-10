@@ -1,0 +1,15 @@
+{%- comment -%}
+  Small twin "cat ear" marks that peek above a category pill.
+  Params: color (default currentColor)
+{%- endcomment -%}
+{%- liquid
+  assign icon_color = color | default: 'currentColor'
+-%}
+<div class="icon-marche-ears" style="width:22px;height:13px;flex-shrink:0;color:{{ icon_color }};transition:color 0.2s ease;">
+  <svg width="11" height="13" viewBox="0 0 11 13" fill="none" style="position:absolute;left:0;top:0;">
+    <path d="M 3.703 3.678 C 4.434 2.182 6.566 2.182 7.297 3.678 L 8.857 6.872 C 9.506 8.201 8.539 9.75 7.06 9.75 L 3.94 9.75 C 2.461 9.75 1.494 8.201 2.143 6.872 L 3.703 3.678 Z" fill="currentColor" fill-rule="nonzero"/>
+  </svg>
+  <svg width="11" height="13" viewBox="0 0 11 13" fill="none" style="position:absolute;left:11px;top:0;">
+    <path d="M 3.703 3.678 C 4.434 2.182 6.566 2.182 7.297 3.678 L 8.857 6.872 C 9.506 8.201 8.539 9.75 7.06 9.75 L 3.94 9.75 C 2.461 9.75 1.494 8.201 2.143 6.872 L 3.703 3.678 Z" fill="currentColor" fill-rule="nonzero"/>
+  </svg>
+</div>

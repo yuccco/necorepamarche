@@ -1,0 +1,19 @@
+/* ネコリパマルシェ design tokens, carried over 1:1 from the Figma variables. */
+:root {
+  --marche-brick-dark: rgb(82, 7, 23);
+  --marche-brick: rgb(107, 20, 39);
+  --marche-cream-brighter: rgb(241, 227, 205);
+  --marche-cream-dark: rgb(233, 224, 210);
+  --marche-cream: rgb(245, 239, 230);
+  --marche-gold: rgb(236, 203, 100);
+  --marche-gray: rgb(77, 65, 67);
+
+  --marche-font-heading: "Zen Maru Gothic", sans-serif;
+  --marche-font-script: "Leckerli One", cursive;
+  --marche-font-latin: "Jost", sans-serif;
+  --marche-font-jp-bold: "Noto Sans JP", "Zen Maru Gothic", sans-serif;
+
+  --marche-container: 1200px;
+  --marche-gutter-mobile: 20px;
+  --marche-gutter-tablet: 40px;
+}
