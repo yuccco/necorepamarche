@@ -1,0 +1,1218 @@
+/* ============================================================
+   ネコリパマルシェ — メインスタイル
+   Design tokens, layout, interactions (no inline styles)
+   ============================================================ */
+
+/* ---------- Design Tokens ---------- */
+:root {
+  --brick-dark: rgb(82,7,23);
+  --brick:      rgb(107,20,39);
+  --cream-brighter: rgb(241,227,205);
+  --cream-dark: rgb(233,224,210);
+  --cream:      rgb(245,239,230);
+  --gold:       rgb(236,203,100);
+  --gray:       rgb(77,65,67);
+
+  --nav-h-desktop: 90px;
+  --nav-h-mobile:  76px;
+  --nav-h-tablet:  84px;
+  --content-max:   1200px;
+  --transition-std: 0.2s ease;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 500;
+  background: var(--cream);
+  color: var(--gray);
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a   { color: var(--brick); text-decoration: none; transition: color var(--transition-std); }
+a:hover { color: var(--gold); }
+
+/* ============================================================
+   NAV — Desktop (slide-in after Hero scroll)
+   ============================================================ */
+#nav-desktop {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  z-index: 100;
+  transform: translateY(-100%);
+  transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+  display: block;
+}
+#nav-desktop.is-visible { transform: translateY(0); }
+
+.nav-bar {
+  width: 100%;
+  background: var(--cream);
+  border-top: 10px solid var(--brick);
+  box-shadow: 0 4px 16px rgba(35,31,32,0.1);
+  padding: 8px 0;
+}
+.nav-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  color: var(--brick);
+  flex-shrink: 0;
+}
+.nav-logo svg { width: 130px; height: auto; color: var(--brick); }
+
+.nav-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+}
+.nav-menu-links {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  align-items: center;
+}
+.nav-menu-links a {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--brick);
+  white-space: nowrap;
+  transition: color var(--transition-std);
+}
+.nav-menu-links a:hover { color: var(--gold); }
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.nav-icon-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--brick);
+  font-size: 18px;
+  padding: 4px;
+  transition: color var(--transition-std);
+}
+.nav-icon-btn:hover { color: var(--gold); }
+
+/* ============================================================
+   NAV — Mobile/Tablet (always visible)
+   ============================================================ */
+#nav-mobile {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  z-index: 100;
+  background: var(--cream);
+  border-top: 8px solid var(--brick);
+  box-shadow: 0 4px 16px rgba(35,31,32,0.12);
+  display: none;
+}
+.nav-mobile-inner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  gap: 16px;
+}
+.nav-mobile-logo {
+  font-family: "Leckerli One", cursive;
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--brick);
+  white-space: nowrap;
+}
+
+/* Hamburger button */
+.hamburger {
+  background: none; border: none; cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  min-width: 44px; min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.hamburger span {
+  display: block;
+  width: 26px; height: 3px;
+  border-radius: 2px;
+  background: var(--brick);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.hamburger.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.is-open span:nth-child(2) { opacity: 0; }
+.hamburger.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Mobile dropdown */
+.nav-dropdown {
+  display: none;
+  flex-direction: column;
+  background: var(--cream);
+  border-bottom: 3px solid var(--brick);
+  padding: 8px 20px 20px;
+  gap: 4px;
+}
+.nav-dropdown.is-open { display: flex; }
+.nav-dropdown a {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--brick);
+  padding: 14px 4px;
+  border-bottom: 1px solid rgba(107,20,39,0.15);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition-std);
+}
+.nav-dropdown a:last-child { border-bottom: none; }
+.nav-dropdown a:hover { color: var(--gold); }
+
+/* Spacer pushed by fixed mobile nav */
+.nav-mobile-spacer {
+  display: none;
+  height: var(--nav-h-mobile);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   HERO (FV)
+   ============================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  min-width: 1024px;
+  height: 805px;
+  overflow: hidden;
+  background: var(--brick);
+  flex-shrink: 0;
+  border-top: 10px solid var(--gold);
+}
+
+/* 1440px visual block pinned to right edge */
+.hero-visual {
+  position: absolute;
+  right: 0; top: 0;
+  width: 1440px; height: 805px;
+  overflow: hidden;
+}
+
+/* Cat photo */
+.hero-photo {
+  position: absolute;
+  left: -644px; top: -403px;
+  width: 2349px; height: 1208px;
+  overflow: hidden;
+}
+.hero-photo-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(107,20,39,0.6) 41.89%, rgba(107,20,39,0) 61.86%),
+              url(../images/fb98559f12f17bab.png) 9711.791% -24.205% / 100.021% 129.737% no-repeat;
+  transform-origin: center center;
+  transition: transform 0.05s linear;
+}
+
+/* Brick wave overlay */
+.hero-wave {
+  position: absolute;
+  left: 644px; top: 402px;
+  width: 1539px; height: 795px;
+  color: var(--brick);
+  pointer-events: none;
+}
+
+/* Diagonal white stripe at bottom-left */
+.hero-stripe {
+  position: absolute;
+  left: -1px; top: 803px;
+  width: 360px; height: 245px;
+  color: var(--brick);
+  pointer-events: none;
+}
+
+/* Hero content (logo + copy + CTA) */
+.hero-content {
+  position: absolute;
+  left: 50%; top: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--content-max);
+  height: 805px;
+  pointer-events: none;
+}
+.hero-content-inner {
+  left: 11px;
+  top: 151px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  align-items: flex-start;
+  justify-content: center;
+  height: stretch;
+  pointer-events: auto;
+}
+
+/* Logo */
+.hero-logo-wrap {
+  position: relative;
+  width: 544px; height: 415px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+.hero-logo-svg {
+  width: 516.249px; height: 296px;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+
+/* "with ネコリパブリック" sub-mark */
+.hero-sub {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.hero-sub-with {
+  font-family: "Leckerli One", cursive;
+  font-weight: 400;
+  font-size: 34px;
+  color: #fff;
+  white-space: nowrap;
+}
+.hero-sub-brand {
+  color: #fff;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  white-space: nowrap;
+}
+
+/* Hero CTA button */
+.btn-hero {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  padding: 18px 52px;
+  border-radius: 80px;
+  background: var(--gold);
+  border: none;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  font-family: "Noto Sans JP", "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--brick);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  flex-shrink: 0;
+}
+.btn-hero:hover {
+  background: var(--brick);
+  color: var(--gold);
+}
+.btn-hero svg { color: currentColor; transition: color 0.18s ease; }
+
+/* Outlined hero button ("会員登録") */
+.btn-hero-border {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--gold);
+  color: var(--gold);
+}
+.btn-hero-border:hover {
+  background: var(--gold);
+  color: var(--brick);
+}
+
+/* Hero CTA wrapper row (desktop) */
+.hero-cta-row {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* Hero CTA wrapper column (mobile) */
+.hero-cta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 340px;
+}
+.hero-cta-col .btn-hero { justify-content: center; }
+
+/* ネコ市ネコ座 logo in hero sub-mark */
+.hero-sub-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* "猫を助けるお祭りへ、ようこそ。" mobile catch copy */
+.hero-mobile-catch {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.5;
+  color: var(--gold);
+  text-align: center;
+}
+
+/* Hero — Tablet/Mobile version */
+.hero-mobile {
+  display: none;
+  width: 100%;
+  background: var(--brick);
+  padding: 60px 20px 60px;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+.hero-mobile .hero-logo-svg { width: 280px; height: auto; }
+.hero-mobile .hero-sub-with { font-size: 22px; }
+.hero-mobile .btn-hero { font-size: 18px; padding: 14px 36px; }
+
+/* ============================================================
+   SECTION HEADLINE (shared)
+   ============================================================ */
+.section-headline-wrap {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  color: var(--gold);
+}
+.section-headline-left {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
+}
+.section-headline-deco {
+  width: 17.5px; height: 35px;
+  transform: scaleX(-1);
+  flex-shrink: 0;
+}
+.section-headline-text {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--brick);
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.section-headline-link {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--brick);
+  white-space: nowrap;
+  transition: color var(--transition-std);
+}
+.section-headline-link:hover { color: var(--gold); }
+
+/* ============================================================
+   ABOUT / ネコ市ネコ座 (Section 3)
+   ============================================================ */
+.about {
+  width: 100%;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 80px;
+}
+
+.about-bunting {
+  position: absolute;
+  top: -10px;
+  right: 40px;
+  width: 290px;
+  height: 168px;
+  pointer-events: none;
+}
+
+.about-mobile-photo {
+  display: none;
+  width: calc(100% - 80px);
+  margin: 0 40px 0;
+  aspect-ratio: 16 / 9;
+  background: url(../images/28a8ec76145e43ee.png) center / cover no-repeat;
+  border-radius: 20px;
+}
+
+.about-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 80px 24px 0;
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+.about-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.about-ribbon {
+  position: relative;
+  height: 80px;
+  color: var(--brick);
+}
+.about-ribbon-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 80px;
+}
+.about-ribbon-text {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.4;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.about-subhead {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.6;
+  color: var(--brick);
+}
+
+.about-logo {
+  width: 280px;
+  height: auto;
+  display: block;
+}
+
+.about-body {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--gray);
+}
+
+.about-right {
+  width: 500px;
+  flex-shrink: 0;
+}
+
+.about-photos {
+  position: relative;
+  height: 470px;
+}
+
+.about-photo {
+  position: absolute;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+}
+
+.about-photo-top {
+  top: 0;
+  right: 0;
+  width: 434px;
+  height: 274px;
+  background-image: url(../images/22e8ef0b5f76dac0.jpg);
+}
+
+.about-photo-bottom {
+  bottom: 0;
+  left: 0;
+  width: 437px;
+  height: 273px;
+  background-image: url(../images/2b5420ac1d1c9197.jpg);
+}
+
+/* ============================================================
+   CHARITY / 保護猫支援 (Section 6)
+   ============================================================ */
+.charity {
+  width: 100%;
+  background: var(--brick);
+  border-radius: 200px 200px 0px 0px;
+}
+.charity-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 120px 24px;
+  display: flex;
+  flex-direction: row;
+  gap: 80px;
+  align-items: center;
+}
+.charity-image {
+  flex-shrink: 0;
+  width: 439px; height: 458px;
+  background: url(../images/save-the-cat.png) center / contain no-repeat;
+}
+.charity-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: flex-start;
+}
+.charity-headline {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.4;
+  color: #fff;
+}
+.charity-body {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 2;
+  color: var(--cream);
+}
+.btn-charity {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  padding: 18px 52px;
+  border-radius: 80px;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--gold);
+  border: none;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  font-family: "Noto Sans JP", "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--gold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn-charity:hover {
+  background: var(--gold);
+  color: var(--brick);
+}
+.btn-charity svg { color: currentColor; transition: color 0.2s ease; }
+
+/* ============================================================
+   SHOP CAROUSEL (Section 4, id=shop anchor is in hero)
+   ============================================================ */
+.shop-section {
+  width: 100%;
+  background: var(--cream-brighter);
+  border-radius: 200px 0px 0px 0px;
+  padding: 80px 0 80px;
+}
+.shop-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* Carousel */
+.carousel-wrapper {
+  position: relative;
+}
+.carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+.carousel-track {
+  display: flex;
+  flex-direction: row;
+  gap: 36px;
+  transition: transform 0.4s ease;
+  will-change: transform;
+}
+
+/* Arrow buttons */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px; height: 60px;
+  border-radius: 40px;
+  background: var(--brick);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  z-index: 10;
+  transition: background-color var(--transition-std), opacity var(--transition-std);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.carousel-btn:hover { background: var(--brick-dark); }
+.carousel-btn:disabled { opacity: 0.4; cursor: default; }
+.carousel-btn.prev { left: -30px; }
+.carousel-btn.next { right: -30px; }
+
+/* ============================================================
+   CARD — SHOP
+   ============================================================ */
+.card-shop {
+  flex-shrink: 0;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: pointer;
+}
+/* Outer: clips to dynamic card size */
+.card-shop-img-wrap {
+  position: relative;
+  width: 360px; height: 240px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+/* Inner: always 360×240, scaled via JS transform, holds clip-path */
+.card-shop-img-inner {
+  position: absolute;
+  left: 0; top: 0;
+  width: 360px; height: 240px;
+  transform-origin: top left;
+  background: rgb(238,214,177);
+  clip-path: path("M 175.324 1.125 C 178.397 0.385 181.603 0.385 184.676 1.125 L 344.676 39.601 C 353.664 41.762 360 49.802 360 59.046 L 360 220 C 360 231.046 351.046 240 340 240 L 20 240 C 8.954 240 0 231.046 0 220 L 0 59.046 C 0 49.802 6.336 41.762 15.324 39.601 L 175.324 1.125 Z");
+  box-shadow: inset 0 0 0 1px rgb(238,214,177);
+  transition: box-shadow 0.3s ease;
+}
+.card-shop:hover .card-shop-img-inner { box-shadow: inset 0 0 0 27px rgb(255,255,255); }
+.card-shop-photo {
+  position: absolute;
+  inset: 0;
+  background: url(../images/shop-placeholder.png) center / cover no-repeat;
+  transform: scale(1);
+  transition: transform 0.45s ease;
+}
+.card-shop:hover .card-shop-photo { transform: scale(1.2); }
+.card-shop-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 20px 20px;
+}
+.card-shop-pill {
+  display: inline-flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  padding: 4px 16px;
+  height: 27.25px;
+  border-radius: 30px;
+  background: #fff;
+  transition: background-color 0.18s ease;
+  width: fit-content;
+}
+.card-shop:hover .card-shop-pill { background: var(--brick); }
+.card-shop-pill-icon { color: #fff; width: 11px; height: 13px; transition: color 0.18s ease; }
+.card-shop:hover .card-shop-pill-icon { color: var(--brick); }
+.card-shop-category {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--brick);
+  white-space: nowrap;
+  line-height: 1.4;
+  transition: color 0.18s ease;
+}
+.card-shop:hover .card-shop-category { color: var(--cream); }
+.card-shop-name {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--brick);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   NEW ITEMS (Section 5)
+   ============================================================ */
+.new-items {
+  width: 100%;
+  background: var(--cream);
+  padding: 0 0 80px;
+  position: relative;
+}
+.new-items-bg-text {
+  position: absolute;
+  top: -35px; left: 50%;
+  transform: translateX(-50%);
+  font-family: "Jost", sans-serif;
+  font-weight: 500;
+  font-size: 220px;
+  color: var(--cream-brighter);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.new-items-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 210px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+.category-filters {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  border-radius: 80px;
+  border: 2px solid var(--brick);
+  background: transparent;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--brick);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.btn-filter:hover,
+.btn-filter.is-active {
+  background: var(--brick);
+  color: var(--cream);
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 360px);
+  gap: 36px;
+}
+
+/* ============================================================
+   CARD — ITEM
+   ============================================================ */
+.card-item {
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: pointer;
+  position: relative;
+  border-radius: 20px;
+}
+.card-item-img-outer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: transparent;
+  transition: background-color 0.25s ease;
+}
+.card-item:hover { background: var(--brick); }
+.card-item-img-wrap {
+  position: relative;
+  height: 200px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgb(238,214,177);
+  transition: box-shadow 0.25s ease;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+.card-item:hover .card-item-img-wrap { box-shadow: inset 0 0 0 1px var(--brick); }
+.card-item-photo {
+  position: absolute;
+  inset: 0;
+  background: url(../images/a2de7ded9c86ff39.jpg) 51.440% 82.336% / 109.444% 197.990% no-repeat;
+  transform: scale(1);
+  transition: transform 0.45s ease;
+}
+.card-item-photo.photo-2 {
+  background: url(../images/2b5420ac1d1c9197.jpg) 79.335% 100% / 137.574% 146.429% no-repeat;
+}
+.card-item-photo.photo-3 {
+  background: url(../images/ce3ae5d331d241c4.png) 50% 84.698% / 100% 180.905% no-repeat;
+}
+.card-item:hover .card-item-photo { transform: scale(1.2); }
+
+/* Paw slide-in animation */
+.card-item-paw {
+  position: absolute;
+  right: 0; top: 0;
+  width: 115.426px; height: 100px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.card-item-paw-inner {
+  position: absolute;
+  left: 0; top: -108.584px;
+  width: 115.426px; height: 108.584px;
+  transition: top 0.35s ease;
+}
+.card-item:hover .card-item-paw-inner { top: -8.584px; }
+
+.card-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 20px 20px;
+}
+.card-item-pill-wrap {
+  position: relative;
+  width: 116px; height: 35.25px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.card-item-pill-icons {
+  position: absolute;
+  left: 11px; top: 0;
+  width: 22px; height: 13px;
+  overflow: hidden;
+}
+.card-item-pill {
+  position: absolute;
+  left: 0; top: 8px;
+  height: 27.25px;
+  border-radius: 30px;
+  background: var(--cream-dark);
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  padding: 4px 16px;
+  align-items: center;
+  transition: background-color 0.2s ease;
+}
+.card-item:hover .card-item-pill { background: #fff; }
+.card-item-category {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--brick);
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.card-item-name {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--brick);
+  transition: color 0.25s ease;
+}
+.card-item:hover .card-item-name { color: var(--cream); }
+.card-item-price-row {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: flex-end;
+}
+.card-item-price {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--brick);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.card-item:hover .card-item-price { color: var(--cream); }
+.card-item-currency {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--brick);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.card-item:hover .card-item-currency { color: var(--cream); }
+.card-item-shop {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--brick);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.card-item:hover .card-item-shop { color: var(--cream); }
+
+/* ============================================================
+   PLATFORMS / ARCHES (Section 6)
+   ============================================================ */
+.platforms {
+    width: 100%;
+    max-width: 1220px;
+    background: #fff;
+    padding: 80px 0;
+    margin: 0 auto 80px;
+    border-radius: 80px;
+}
+.platforms-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+.platforms-headline-wrap {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  color: var(--gold);
+  gap: 20px;
+}
+.platforms-headline-text {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--gold);
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.platforms-sub {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--gray);
+  text-align: center;
+}
+.platform-logos {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.platform-logo {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+}
+/* Asset classes for platform logos */
+.platform-logo-1 { width: 266px; height: 38px; background: url(../images/e2c4c8add08572dc.png) center / contain no-repeat; }
+.platform-logo-2 { width: 125px; height: 38px; background: url(../images/667df2f09caf9f7e.png) 50% 68.944% / 100% 190.865% no-repeat; }
+.platform-logo-3 { width: 73px;  height: 38px; background: url(../images/4f757c9af521cd9c.png) 50% 50.407% / 100% 192.481% no-repeat; }
+
+/* ============================================================
+   FOOTER (Section 7)
+   ============================================================ */
+.footer {
+  width: 100%;
+  background: url(../images/footer-pattern.png) repeat;
+  background-size: 84px 48px;
+  color: var(--cream);
+  padding: 60px 0;
+}
+.footer-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+}
+.footer-logo-text {
+  font-family: "Leckerli One", cursive;
+  font-weight: 400;
+  font-size: 32px;
+  color: var(--cream);
+}
+.footer-links {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.footer-links a {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--cream);
+  opacity: 0.8;
+  transition: color var(--transition-std), opacity var(--transition-std);
+}
+.footer-links a:hover { color: var(--gold); opacity: 1; }
+.footer-divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid rgba(245,239,230,0.3);
+}
+.footer-copy {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--cream);
+  opacity: 0.6;
+  text-align: center;
+}
+
+/* ============================================================
+   RESPONSIVE — Tablet (640–1023px)
+   ============================================================ */
+@media (max-width: 1023px) {
+  /* Nav */
+  #nav-desktop { display: none; }
+  #nav-mobile  { display: block; }
+  .nav-mobile-spacer { display: block; height: var(--nav-h-tablet); }
+  .nav-mobile-logo { font-size: 26px; }
+
+  /* Hero: switch to mobile layout */
+  .hero { display: none; }
+  .hero-mobile {
+    display: flex;
+    padding: 60px 40px 60px;
+  }
+
+  /* About */
+  .about-mobile-photo { display: block; }
+  .about-inner { padding: 32px 40px 0; flex-direction: column; gap: 32px; }
+  .about-right { display: none; }
+  .about-ribbon { height: 68px; }
+  .about-ribbon-bg { height: 68px; }
+  .about-ribbon-text { font-size: 28px; }
+  .about-subhead { font-size: 18px; }
+  .about { padding-bottom: 60px; }
+
+  /* Charity */
+  .charity { border-radius: 60px 60px 0px 0px; }
+  .charity-inner {
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 40px;
+    gap: 48px;
+  }
+  .charity-image { width: 320px; height: 334px; }
+  .charity-headline { font-size: 32px; }
+  .charity-body    { font-size: 18px; }
+
+  /* Shop */
+  .shop-section { border-radius: 60px 0px 0px 0px; padding: 60px 0; }
+  .shop-inner { padding: 0 40px; gap: 36px; }
+  .carousel-track { gap: 40px; }
+  .section-headline-text { font-size: 32px; }
+
+  /* Items */
+  .new-items-bg-text { font-size: 120px; }
+  .new-items-inner { padding: 40px 40px 0; gap: 32px; }
+  .items-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .card-item { width: 100%; }
+
+  /* Platforms */
+  .platforms { padding: 60px 0; }
+  .platforms-headline-text { font-size: 32px; }
+  .platforms-sub { font-size: 15px; }
+
+  /* Footer */
+  .footer { padding: 48px 0; }
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile (<640px)
+   ============================================================ */
+@media (max-width: 639px) {
+  .nav-mobile-spacer { height: var(--nav-h-mobile); }
+
+  .hero-mobile {
+    padding: 48px 20px;
+    gap: 32px;
+  }
+  .hero-mobile .hero-logo-svg { width: 240px; }
+  .hero-mobile .hero-sub-with { font-size: 20px; }
+  .hero-mobile .btn-hero { font-size: 16px; padding: 12px 28px; }
+  .hero-mobile-catch { font-size: 22px; }
+  .hero-sub-logo { height: 44px; }
+
+  .about-mobile-photo { width: calc(100% - 40px); margin: 0 20px; }
+  .about-inner { padding: 24px 20px 0; }
+  .about-ribbon { height: 56px; }
+  .about-ribbon-bg { height: 56px; }
+  .about-ribbon-text { font-size: 20px; left: 24px; }
+  .about-subhead { font-size: 15px; }
+  .about-body { font-size: 14px; }
+  .about-logo { display: none; }
+  .about { padding-bottom: 40px; }
+
+  .charity-inner { padding: 48px 20px; }
+  .charity-image { width: 240px; height: 250px; }
+  .charity-headline { font-size: 26px; }
+  .charity-body { font-size: 16px; }
+  .btn-charity { font-size: 18px; }
+
+  .shop-inner { padding: 0 24px; gap: 28px; }
+  .carousel-track { gap: 20px; }
+  .carousel-btn.prev { left: -16px; }
+  .carousel-btn.next { right: -16px; }
+  .section-headline-text { font-size: 28px; }
+  .section-headline-link { font-size: 15px; }
+
+  .new-items-bg-text { font-size: 90px; }
+  .new-items-inner { padding: 120px 20px 0; gap: 24px; }
+  .items-grid { grid-template-columns: 1fr; gap: 24px; }
+
+  .platforms-inner { padding: 0 20px; }
+  .platform-logos { gap: 24px; }
+
+  .footer-inner { padding: 0 20px; gap: 24px; }
+  .footer-logo-text { font-size: 24px; }
+  .footer-links { gap: 16px; }
+}
