@@ -16,6 +16,8 @@
   --nav-h-desktop: 90px;
   --nav-h-mobile:  76px;
   --nav-h-tablet:  84px;
+  --padding-wrap-mobile: 20px;
+  --padding-wrap-tablet: 40px;
   --content-max:   1200px;
   --transition-std: 0.2s ease;
 }
@@ -200,11 +202,27 @@ a:hover { color: var(--gold); }
   position: relative;
   width: 100%;
   min-width: 1024px;
-  height: 805px;
+  height: auto;
   overflow: hidden;
-  background: var(--brick);
   flex-shrink: 0;
   border-top: 10px solid var(--gold);
+  background: url(../images/fb98559f12f17bab.png) no-repeat right center;
+  background-size: cover;
+}
+
+.hero-bg {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-bg_other {
+  width: 30vw;
+  background-image: url(../images/fv_bg.png);
+  background-size: 18%;
+}
+
+.hero-bg_arch {
+  width: 70vw;
 }
 
 /* 1440px visual block pinned to right edge */
@@ -251,35 +269,45 @@ a:hover { color: var(--gold); }
 
 /* Hero content (logo + copy + CTA) */
 .hero-content {
-  position: absolute;
-  left: 50%; top: 0;
-  transform: translateX(-50%);
   width: 100%;
-  max-width: var(--content-max);
-  height: 805px;
-  pointer-events: none;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
 }
 .hero-content-inner {
-  left: 11px;
-  top: 151px;
   width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--padding-wrap-tablet);
+  gap: 40px;
   display: flex;
   flex-direction: column;
-  gap: 48px;
-  align-items: flex-start;
-  justify-content: center;
-  height: stretch;
-  pointer-events: auto;
+  position: relative;
+}
+
+.hero-flag {
+  position: absolute;
+  top: -26px;
+  left: -12px;
+}
+
+.hero-logo-necorepa {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
 }
 
 /* Logo */
 .hero-logo-wrap {
   position: relative;
-  width: 544px; height: 415px;
+  width: 45%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex-shrink: 0;
+  gap: 28px;
 }
 .hero-logo-svg {
   width: 516.249px; height: 296px;
@@ -324,7 +352,7 @@ a:hover { color: var(--gold); }
   justify-content: center;
   font-family: "Noto Sans JP", "Zen Maru Gothic", sans-serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: 20px;
   color: var(--brick);
   text-decoration: none;
   white-space: nowrap;
@@ -340,12 +368,11 @@ a:hover { color: var(--gold); }
 /* Outlined hero button ("会員登録") */
 .btn-hero-border {
   background: transparent;
-  box-shadow: inset 0 0 0 2px var(--gold);
-  color: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--brick);
+  color: var(--brick);
 }
 .btn-hero-border:hover {
-  background: var(--gold);
-  color: var(--brick);
+  color: var(--gold);
 }
 
 /* Hero CTA wrapper row (desktop) */
@@ -371,7 +398,7 @@ a:hover { color: var(--gold); }
 
 /* ネコ市ネコ座 logo in hero sub-mark */
 .hero-sub-logo {
-  height: 52px;
+  height: 80px;
   width: auto;
   object-fit: contain;
 }
@@ -449,7 +476,8 @@ a:hover { color: var(--gold); }
    ============================================================ */
 .about {
   width: 100%;
-  background: var(--cream);
+  background: url(../images/about_bg.jpg) no-repeat center right var(--cream);
+  background-size: contain;
   position: relative;
   overflow: hidden;
   padding-bottom: 80px;
@@ -457,8 +485,8 @@ a:hover { color: var(--gold); }
 
 .about-bunting {
   position: absolute;
-  top: -10px;
-  right: 40px;
+  top: -25px;
+  right: -16px;
   width: 290px;
   height: 168px;
   pointer-events: none;
@@ -478,13 +506,21 @@ a:hover { color: var(--gold); }
   margin: 0 auto;
   padding: 80px 24px 0;
   display: flex;
-  flex-direction: row;
-  gap: 60px;
+  flex-direction: column;
   align-items: flex-start;
+  gap: 40px;
+}
+
+.about-content {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 60px;
 }
 
 .about-left {
-  flex: 1;
+  flex: 60vw;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -493,26 +529,11 @@ a:hover { color: var(--gold); }
 
 .about-ribbon {
   position: relative;
-  height: 80px;
-  color: var(--brick);
-}
-.about-ribbon-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 80px;
-}
-.about-ribbon-text {
-  position: absolute;
-  left: 40px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: "Zen Maru Gothic", sans-serif;
-  font-weight: 700;
-  font-size: 40px;
-  line-height: 1.4;
+  padding: 12px 32px;
+  background: var(--brick);
   color: var(--gold);
-  white-space: nowrap;
+  font-size: 40px;
+  line-height: 1.2;
 }
 
 .about-subhead {
@@ -531,43 +552,18 @@ a:hover { color: var(--gold); }
 
 .about-body {
   font-family: "Zen Maru Gothic", sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 17px;
   line-height: 1.8;
   color: var(--gray);
 }
 
 .about-right {
-  width: 500px;
-  flex-shrink: 0;
-}
-
-.about-photos {
+  width: 40vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   position: relative;
-  height: 470px;
-}
-
-.about-photo {
-  position: absolute;
-  border-radius: 20px;
-  background-size: cover;
-  background-position: center;
-}
-
-.about-photo-top {
-  top: 0;
-  right: 0;
-  width: 434px;
-  height: 274px;
-  background-image: url(../images/22e8ef0b5f76dac0.jpg);
-}
-
-.about-photo-bottom {
-  bottom: 0;
-  left: 0;
-  width: 437px;
-  height: 273px;
-  background-image: url(../images/2b5420ac1d1c9197.jpg);
 }
 
 /* ============================================================
@@ -738,7 +734,7 @@ a:hover { color: var(--gold); }
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 0 20px 20px;
+  padding: 0;
 }
 .card-shop-pill {
   display: inline-flex;
@@ -751,6 +747,11 @@ a:hover { color: var(--gold); }
   background: #fff;
   transition: background-color 0.18s ease;
   width: fit-content;
+  position: relative;
+}
+.card-shop-pill-icon {
+  position: absolute;
+  top: -9px;
 }
 .card-shop:hover .card-shop-pill { background: var(--brick); }
 .card-shop-pill-icon { color: #fff; width: 11px; height: 13px; transition: color 0.18s ease; }
@@ -768,7 +769,7 @@ a:hover { color: var(--gold); }
 .card-shop-name {
   font-family: "Zen Maru Gothic", sans-serif;
   font-weight: 700;
-  font-size: 24px;
+  font-size: 18px;
   color: var(--brick);
   line-height: 1.6;
   white-space: nowrap;
@@ -796,6 +797,11 @@ a:hover { color: var(--gold); }
   pointer-events: none;
   line-height: 1;
   letter-spacing: -0.02em;
+}
+.new-items-bg-text-cat {
+  position: absolute;
+  bottom:0;
+  right: 0;
 }
 .new-items-inner {
   max-width: var(--content-max);
@@ -1021,7 +1027,7 @@ a:hover { color: var(--gold); }
   font-family: "Zen Maru Gothic", sans-serif;
   font-weight: 700;
   font-size: 40px;
-  color: var(--gold);
+  color: var(--brick);
   white-space: nowrap;
   line-height: 1.4;
 }
@@ -1033,6 +1039,7 @@ a:hover { color: var(--gold); }
   text-align: center;
 }
 .platform-logos {
+  margin-top: 20px;
   display: flex;
   flex-direction: row;
   gap: 40px;
