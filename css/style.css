@@ -209,6 +209,14 @@ a:hover { color: var(--gold); }
   background: url(../images/fb98559f12f17bab.png) no-repeat right center;
   background-size: cover;
 }
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--brick) 0%, transparent 48%);
+  z-index: 1;
+  pointer-events: none;
+}
 
 .hero-bg {
   display: flex;
@@ -276,6 +284,7 @@ a:hover { color: var(--gold); }
   left: 0;
   display: flex;
   align-items: center;
+  z-index: 2;
 }
 .hero-content-inner {
   width: 100%;
@@ -295,6 +304,7 @@ a:hover { color: var(--gold); }
 }
 
 .hero-logo-necorepa {
+  width: 120px;
   position: absolute;
   bottom: 20px;
   right: 20px;
@@ -571,7 +581,9 @@ a:hover { color: var(--gold); }
    ============================================================ */
 .charity {
   width: 100%;
-  background: var(--brick);
+  background: url(../images/fv_bg.png) var(--brick);
+  background-size: 7%;
+  background-repeat: repeat;
   border-radius: 200px 200px 0px 0px;
 }
 .charity-inner {
@@ -749,12 +761,15 @@ a:hover { color: var(--gold); }
   width: fit-content;
   position: relative;
 }
-.card-shop-pill-icon {
+.card-shop-pill-icons {
   position: absolute;
   top: -9px;
+  left: 10px;
+  display: flex;
+  flex-direction: row;
 }
+.card-shop-pill-icon { width: 11px; height: 13px; color: #fff; flex-shrink: 0; transition: color 0.18s ease; }
 .card-shop:hover .card-shop-pill { background: var(--brick); }
-.card-shop-pill-icon { color: #fff; width: 11px; height: 13px; transition: color 0.18s ease; }
 .card-shop:hover .card-shop-pill-icon { color: var(--brick); }
 .card-shop-category {
   font-family: "Zen Maru Gothic", sans-serif;
@@ -907,6 +922,11 @@ a:hover { color: var(--gold); }
   width: 115.426px; height: 108.584px;
   transition: top 0.35s ease;
 }
+.card-item-paw-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .card-item:hover .card-item-paw-inner { top: -8.584px; }
 
 .card-item-info {
@@ -1058,14 +1078,14 @@ a:hover { color: var(--gold); }
 .platform-logo-3 { width: 73px;  height: 38px; background: url(../images/4f757c9af521cd9c.png) 50% 50.407% / 100% 192.481% no-repeat; }
 
 /* ============================================================
-   FOOTER (Section 7)
+   FOOTER
    ============================================================ */
 .footer {
   width: 100%;
-  background: url(../images/footer-pattern.png) repeat;
+  background: url(../images/footer-pattern.png) repeat var(--brick-dark);
   background-size: 84px 48px;
   color: var(--cream);
-  padding: 60px 0;
+  padding: 60px 0 40px;
 }
 .footer-inner {
   max-width: var(--content-max);
@@ -1073,44 +1093,103 @@ a:hover { color: var(--gold); }
   padding: 0 24px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  align-items: center;
+  gap: 40px;
 }
-.footer-logo-text {
-  font-family: "Leckerli One", cursive;
-  font-weight: 400;
-  font-size: 32px;
-  color: var(--cream);
-}
-.footer-links {
+.footer-main {
   display: flex;
   flex-direction: row;
-  gap: 32px;
+  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
+  gap: 40px;
 }
-.footer-links a {
+.footer-logo-wrap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+.footer-logo-img {
+  height: 80px;
+  width: auto;
+}
+.footer-logo-sub {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+.footer-logo-with {
+  font-family: "Leckerli One", cursive;
+  font-size: 22px;
+  color: var(--cream);
+  white-space: nowrap;
+}
+.footer-nekoichi-logo {
+  height: 50px;
+  width: auto;
+}
+.footer-nav {
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+  flex-shrink: 0;
+}
+.footer-nav-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.footer-nav-col a {
   font-family: "Zen Maru Gothic", sans-serif;
   font-weight: 700;
   font-size: 15px;
   color: var(--cream);
-  opacity: 0.8;
+  opacity: 0.85;
+  white-space: nowrap;
   transition: color var(--transition-std), opacity var(--transition-std);
 }
-.footer-links a:hover { color: var(--gold); opacity: 1; }
+.footer-nav-col a:hover { color: var(--gold); opacity: 1; }
 .footer-divider {
   width: 100%;
   border: none;
   border-top: 1px solid rgba(245,239,230,0.3);
+}
+.footer-bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 .footer-copy {
   font-family: "Zen Maru Gothic", sans-serif;
   font-weight: 500;
   font-size: 13px;
   color: var(--cream);
-  opacity: 0.6;
-  text-align: center;
+  opacity: 0.7;
+}
+.footer-copy a {
+  color: var(--cream);
+}
+.footer-copy a:hover {
+  color: var(--gold);
+}
+.footer-presented {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-family: "Jost", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--cream);
+  opacity: 0.7;
+}
+.footer-necorepa-logo {
+  height: 12px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
 }
 
 /* ============================================================
@@ -1131,11 +1210,14 @@ a:hover { color: var(--gold); }
   }
 
   /* About */
+  .about-content {
+    flex-direction: column-reverse;
+  }
+  .about-right {
+    width: 60vw;
+  }
   .about-mobile-photo { display: block; }
   .about-inner { padding: 32px 40px 0; flex-direction: column; gap: 32px; }
-  .about-right { display: none; }
-  .about-ribbon { height: 68px; }
-  .about-ribbon-bg { height: 68px; }
   .about-ribbon-text { font-size: 28px; }
   .about-subhead { font-size: 18px; }
   .about { padding-bottom: 60px; }
@@ -1170,7 +1252,9 @@ a:hover { color: var(--gold); }
   .platforms-sub { font-size: 15px; }
 
   /* Footer */
-  .footer { padding: 48px 0; }
+  .footer { padding: 48px 0 32px; }
+  .footer-main { flex-direction: column; align-items: center; gap: 32px; }
+  .footer-nav { gap: 40px; }
 }
 
 /* ============================================================
@@ -1191,8 +1275,6 @@ a:hover { color: var(--gold); }
 
   .about-mobile-photo { width: calc(100% - 40px); margin: 0 20px; }
   .about-inner { padding: 24px 20px 0; }
-  .about-ribbon { height: 56px; }
-  .about-ribbon-bg { height: 56px; }
   .about-ribbon-text { font-size: 20px; left: 24px; }
   .about-subhead { font-size: 15px; }
   .about-body { font-size: 14px; }
@@ -1219,7 +1301,9 @@ a:hover { color: var(--gold); }
   .platforms-inner { padding: 0 20px; }
   .platform-logos { gap: 24px; }
 
-  .footer-inner { padding: 0 20px; gap: 24px; }
-  .footer-logo-text { font-size: 24px; }
-  .footer-links { gap: 16px; }
+  .footer-inner { padding: 0 20px; gap: 32px; }
+  .footer-logo-wrap { flex-direction: column; align-items: center; gap: 16px; }
+  .footer-nav { gap: 24px; }
+  .footer-nav-col a { font-size: 14px; }
+  .footer-bottom { flex-direction: column; gap: 16px; align-items: center; }
 }
