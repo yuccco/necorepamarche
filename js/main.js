@@ -84,7 +84,8 @@
         }
         const inner = card.querySelector(".card-shop-img-inner");
         if (inner) {
-          inner.style.transform = scale < 1 ? "scale(" + scale + ")" : "";
+          inner.style.transform = "";
+          inner.style.transformOrigin = "";
         }
       });
     }
@@ -132,6 +133,34 @@
       btn.classList.add("is-active");
     });
   });
+
+  /* -------- チャリティ 猫ニョキアニメーション -------- */
+  const charityCatWrap = document.querySelector(".charity-cat-wrap");
+  if (charityCatWrap) {
+    const charityCatObserver = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        charityCatWrap.classList.add("is-visible");
+        charityCatObserver.disconnect();
+      }
+    }, { threshold: 0.1 });
+    charityCatObserver.observe(document.querySelector(".charity") || charityCatWrap);
+  }
+
+  /* -------- 新着アイテム 猫ドロップアニメーション -------- */
+  const catEl = document.querySelector(".new-items-bg-text-cat");
+  if (catEl) {
+    catEl.addEventListener("animationend", function () {
+      catEl.style.opacity = "1";
+      catEl.style.transform = "translateY(0)";
+    }, { once: true });
+    const observer = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        catEl.classList.add("is-visible");
+        observer.disconnect();
+      }
+    }, { threshold: 0.2 });
+    observer.observe(document.querySelector(".new-items") || catEl);
+  }
 
   /* -------- Smooth scroll for CTA button -------- */
   document.querySelectorAll('a[href="#shop"]').forEach(function (a) {
